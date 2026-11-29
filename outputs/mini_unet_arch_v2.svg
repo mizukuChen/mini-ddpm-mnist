@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 44 920 292" width="920" height="292" font-family="Segoe UI, Arial, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-skip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="44" width="920" height="292" fill="#ffffff" rx="10"/>
+
+  <!-- ROW 1: 28x28 -->
+  <!-- Input x_t (3x3 Conv) -->
+  <rect x="20" y="58" width="144" height="54" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="92" y="81" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">输入 x_t</text>
+  <text x="92" y="100" text-anchor="middle" font-size="11" fill="#475569">(3×3 卷积)</text>
+
+  <!-- Enc1 ResBlock (28x28) center=276 -->
+  <rect x="200" y="58" width="152" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="276" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">ResBlock (28×28)</text>
+
+  <!-- Dec1 ResBlock (28x28) center=644 -->
+  <rect x="568" y="58" width="152" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="644" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#065f46">ResBlock (28×28)</text>
+
+  <!-- Output pred noise -->
+  <rect x="756" y="58" width="144" height="54" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="828" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">预测噪声 ε</text>
+
+  <!-- Arrows Row 1 -->
+  <line x1="164" y1="85" x2="197" y2="85" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="720" y1="85" x2="753" y2="85" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Skip 1 -->
+  <line x1="352" y1="85" x2="565" y2="85" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-skip)"/>
+  <text x="460" y="77" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0284c7">Skip Concat</text>
+
+  <!-- ROW 2: 14x14 -->
+  <!-- Enc2 ResBlock (14x14) center=276 -->
+  <rect x="200" y="162" width="152" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="276" y="194" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">ResBlock (14×14)</text>
+
+  <!-- Dec2 ResBlock (14x14) center=644 -->
+  <rect x="568" y="162" width="152" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="644" y="194" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#065f46">ResBlock (14×14)</text>
+
+  <!-- Skip 2 -->
+  <line x1="352" y1="189" x2="565" y2="189" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-skip)"/>
+  <text x="460" y="181" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0284c7">Skip Concat</text>
+
+  <!-- Down1 & Up1 -->
+  <line x1="276" y1="112" x2="276" y2="159" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="266" y="140" text-anchor="end" font-size="11.5" font-weight="bold" fill="#334155">down2</text>
+
+  <line x1="644" y1="162" x2="644" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="654" y="140" text-anchor="start" font-size="11.5" font-weight="bold" fill="#334155">up2</text>
+
+  <!-- ROW 3: 7x7 Bottleneck (3 separate horizontal blocks) -->
+  <!-- Mid1 ResBlock (7x7) center=276 -->
+  <rect x="200" y="266" width="152" height="54" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="276" y="298" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#4c1d95">ResBlock (7×7)</text>
+
+  <!-- Self-Attention center=460 -->
+  <rect x="384" y="266" width="152" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="460" y="298" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">Self-Attention</text>
+
+  <!-- Mid2 ResBlock (7x7) center=644 -->
+  <rect x="568" y="266" width="152" height="54" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="644" y="298" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#4c1d95">ResBlock (7×7)</text>
+
+  <!-- Bottleneck horizontal arrows -->
+  <line x1="352" y1="293" x2="381" y2="293" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="536" y1="293" x2="565" y2="293" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Down2 & Up2 -->
+  <line x1="276" y1="216" x2="276" y2="263" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="266" y="244" text-anchor="end" font-size="11.5" font-weight="bold" fill="#334155">down2</text>
+
+  <line x1="644" y1="266" x2="644" y2="219" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="654" y="244" text-anchor="start" font-size="11.5" font-weight="bold" fill="#334155">up2</text>
+</svg>
+

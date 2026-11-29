@@ -1,0 +1,11 @@
+{
+  "device": "CUDA (NVIDIA GeForce RTX 3080 Ti)",
+  "num_params": 4131201,
+  "epochs_configured": 30,
+  "batch_size": 128,
+  "lr": 0.0002,
+  "total_steps": 14040,
+  "elapsed_sec": 463.21,
+  "initial_loss": 1.134258,
+  "final_loss": 0.019594
+}

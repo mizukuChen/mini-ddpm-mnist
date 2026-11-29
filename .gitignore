@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+*.pt
+*.pth
+REPORT.typ
+REPORT.pdf
+outputs/smoke/
+outputs/mini_unet_arch.svg
