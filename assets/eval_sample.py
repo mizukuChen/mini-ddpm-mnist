@@ -12,7 +12,11 @@ from core.diffusion import GaussianDiffusion
 from core.unet import MiniUNet
 
 
-def load_model_and_diffusion(checkpoint_path: str, device: torch.device):
+def load_model_and_diffusion(
+    checkpoint_path: str,
+    device: torch.device,
+    use_ema: bool = True,
+):
     ckpt = torch.load(checkpoint_path, map_location=device, weights_only=True)
     cfg = ckpt["config"]
 
@@ -22,7 +26,13 @@ def load_model_and_diffusion(checkpoint_path: str, device: torch.device):
         base_channels=cfg["base_channels"],
         time_dim=cfg["time_dim"],
     ).to(device)
-    model.load_state_dict(ckpt["model_state_dict"])
+
+    if use_ema and "ema_state_dict" in ckpt:
+        model.load_state_dict(ckpt["ema_state_dict"]["ema_model"])
+        print("已加载 EMA 权重进行采样")
+    else:
+        model.load_state_dict(ckpt["model_state_dict"])
+        print("已加载原始训练权重进行采样")
     model.eval()
 
     diffusion = GaussianDiffusion(
@@ -129,6 +139,11 @@ def parse_args() -> argparse.Namespace:
         default="outputs",
         help="输出目录（保存样本网格、对比图与评估表）",
     )
+    parser.add_argument(
+        "--no-ema",
+        action="store_true",
+        help="强制使用原始权重而非 EMA 权重采样",
+    )
     return parser.parse_args()
 
 
@@ -137,7 +152,9 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"采样设备: {device} | 加载权重: {args.checkpoint} | batch_size={args.num_samples}")
 
-    model, diffusion, _ = load_model_and_diffusion(args.checkpoint, device)
+    model, diffusion, _ = load_model_and_diffusion(
+        args.checkpoint, device, use_ema=not args.no_ema
+    )
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 

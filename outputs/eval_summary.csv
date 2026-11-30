@@ -1,6 +1,6 @@
 sampler,steps,batch_size,elapsed_sec,ms_per_img,speedup,min_val,max_val,oob_pct,grid_path
-DDPM,1000,64,5.897,92.14,1.00x,-1.037,1.046,65.19%,outputs/samples_ddpm_1000.png
-DDPM,200,64,1.100,17.19,5.36x,-1.043,1.045,73.11%,outputs/samples_ddpm_200.png
-DDPM,50,64,0.274,4.28,21.52x,-1.035,1.031,71.22%,outputs/samples_ddpm_50.png
-DDIM,200,64,1.153,18.02,5.11x,-1.000,1.000,0.00%,outputs/samples_ddim_200.png
-DDIM,50,64,0.276,4.31,21.37x,-1.000,1.000,0.00%,outputs/samples_ddim_50.png
+DDPM,1000,64,3.739,58.42,1.00x,-1.055,1.035,35.07%,outputs/samples_ddpm_1000.png
+DDPM,200,64,0.673,10.52,5.55x,-1.031,1.038,36.82%,outputs/samples_ddpm_200.png
+DDPM,50,64,0.166,2.59,22.54x,-1.024,1.008,28.39%,outputs/samples_ddpm_50.png
+DDIM,200,64,0.711,11.11,5.26x,-1.000,1.000,0.00%,outputs/samples_ddim_200.png
+DDIM,50,64,0.178,2.78,21.04x,-1.000,1.000,0.00%,outputs/samples_ddim_50.png
